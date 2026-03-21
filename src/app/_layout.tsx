@@ -1,21 +1,18 @@
 
-import migrations from '@migrations/migrations';
 import { DarkTheme, ThemeProvider } from '@react-navigation/native';
 import { ToastProvider } from '@src/components/ui/Toast';
-import { db } from '@src/db/client';
 import { useMediaLibraryPermission } from '@src/hooks/useMediaLibraryPermission';
-import { useMigrations } from 'drizzle-orm/expo-sqlite/migrator';
 import { useFonts } from 'expo-font';
 import { SplashScreen } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
 import { useEffect } from 'react';
-import { Text, View } from 'react-native';
 import { GestureHandlerRootView } from 'react-native-gesture-handler';
 import 'react-native-reanimated';
+import { Text } from 'react-native'
 import HomeScreen from '../screen/home-screen';
 
 export default function RootLayout() {
-  const { success, error: ORMError } = useMigrations(db, migrations);
+  // const { success, error: ORMError } = useMigrations(db, migrations);
 
   //Enables use file system
   useMediaLibraryPermission()
@@ -30,11 +27,11 @@ export default function RootLayout() {
     'JetBrainsMono-Medium': require('../assets/fonts/JetBrainsMono-Medium.ttf'),
   });
 
-  useEffect(() => {
-    if (success || ORMError) {
-      SplashScreen.hideAsync();
-    }
-  }, [success, ORMError]);
+  // useEffect(() => {
+  //   if (success || ORMError) {
+  //     SplashScreen.hideAsync();
+  //   }
+  // }, [success, ORMError]);
 
   useEffect(() => {
     if (loaded || error) {
@@ -43,13 +40,13 @@ export default function RootLayout() {
   }, [loaded, error]);
 
 
-  if (ORMError) {
-    return <View><Text>Error: {ORMError.message}</Text></View>;
-  }
+  // if (ORMError) {
+  //   return <View><Text>Error: {ORMError.message}</Text></View>;
+  // }
 
-  if (!success) {
-    return null;
-  }
+  // if (!success) {
+  //   return null;
+  // }
 
   return (
 
@@ -57,6 +54,7 @@ export default function RootLayout() {
       <GestureHandlerRootView style={{ flex: 1 }}>{/* Necesary to use gestures in toast */}
         <ToastProvider>
           <HomeScreen />
+          <Text>hola</Text>
           <StatusBar style="auto" />
         </ToastProvider>
       </GestureHandlerRootView>
