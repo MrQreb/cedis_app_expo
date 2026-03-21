@@ -1,7 +1,7 @@
-import HomeScreen from "@src/screen/home-screen";
+import { LoginScreen } from "@src/screen/login-screen";
 
 export default function Index() {
   return (
-    <HomeScreen />
+    <LoginScreen/>
   )
 }

@@ -2,14 +2,14 @@
 import { DarkTheme, ThemeProvider } from '@react-navigation/native';
 import { ToastProvider } from '@src/components/ui/Toast';
 import { useMediaLibraryPermission } from '@src/hooks/useMediaLibraryPermission';
+import { LoginScreen } from '@src/screen/login-screen';
 import { useFonts } from 'expo-font';
 import { SplashScreen } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
 import { useEffect } from 'react';
 import { GestureHandlerRootView } from 'react-native-gesture-handler';
 import 'react-native-reanimated';
-import { Text } from 'react-native'
-import HomeScreen from '../screen/home-screen';
+// import HomeScreen from '../screen/home-screen';
 
 export default function RootLayout() {
   // const { success, error: ORMError } = useMigrations(db, migrations);
@@ -51,10 +51,10 @@ export default function RootLayout() {
   return (
 
     <ThemeProvider value={DarkTheme}>
+      
       <GestureHandlerRootView style={{ flex: 1 }}>{/* Necesary to use gestures in toast */}
         <ToastProvider>
-          <HomeScreen />
-          <Text>hola</Text>
+          <LoginScreen />
           <StatusBar style="auto" />
         </ToastProvider>
       </GestureHandlerRootView>
